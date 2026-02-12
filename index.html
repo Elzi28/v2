@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ELZI v2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23c77dff%22>𝐄</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:Arial;background:#000;}
+.wrapper{--bg:#120000;--glow:#ff2e2e;--particle:#ff2e2e;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--bg);color:white;position:relative;overflow:hidden;transition:all 1.5s ease-in-out;}
+#merah:checked ~ .wrapper{--bg:radial-gradient(circle,#2b0000,#120000 70%);--glow:#ff2e2e;--particle:#ff2e2e;}
+#ungu:checked ~ .wrapper{--bg:radial-gradient(circle,#2a004a,#120018 70%);--glow:#c77dff;--particle:#c77dff;}
+#biru:checked ~ .wrapper{--bg:radial-gradient(circle,#001f3f,#000d1a 70%);--glow:#00d4ff;--particle:#00d4ff;}
+#hijau:checked ~ .wrapper{--bg:radial-gradient(circle,#002b00,#001200 70%);--glow:#00ff41;--particle:#00ff41;}
+#pink:checked ~ .wrapper{--bg:radial-gradient(circle,#3f001f,#1a000f 70%);--glow:#ff2aa1;--particle:#ff2aa1;}
+#cyan:checked ~ .wrapper{--bg:radial-gradient(circle,#003f3f,#001a1a 70%);--glow:#00ffff;--particle:#00ffff;}
+.galaxy{position:absolute;inset:0;pointer-events:none;}
+.galaxy span{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--particle);box-shadow:0 0 10px var(--particle),0 0 30px var(--particle);animation:spiral linear infinite;}
+.galaxy span:nth-child(3n){width:3px;height:3px}
+@keyframes spiral{from{transform:rotate(0deg) translateX(0) scale(0.3);opacity:1;}to{transform:rotate(720deg) translateX(var(--r)) scale(1);opacity:0;}}
+.logoE{position:relative;width:120px;height:120px;display:flex;justify-content:center;align-items:center;background:linear-gradient(145deg,rgba(0,0,0,0.7),rgba(30,30,30,0.4));border:2px solid rgba(255,255,255,0.3);box-shadow:inset 0 0 30px rgba(0,0,0,0.8),0 0 30px var(--glow);backdrop-filter:blur(8px);clip-path:polygon(0 0,100% 0,100% 80%,80% 100%,0 100%);transition:all 0.8s;z-index:2;margin:30px 0;overflow:hidden;}
+.logoE span{font-size:60px;font-weight:bold;color:var(--glow);text-shadow:0 0 15px var(--glow),0 0 30px var(--glow);transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);z-index:2;}
+.logoE::before{content:'';position:absolute;inset:-2px;background:linear-gradient(90deg,transparent,var(--glow),transparent);animation:neon-run 2s linear infinite;opacity:0;transition:opacity 0.3s;}
+.logoE:hover::before{opacity:0.8;}
+@keyframes neon-run{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.logoE:hover{transform:scale(1.15) rotate(6deg) translateY(-5px);box-shadow:0 0 80px var(--glow),inset 0 0 70px rgba(255,255,255,0.15);}
+.title{font-size:40px;letter-spacing:5px;margin:20px 0;text-shadow:0 0 15px var(--glow);z-index:2;}
+.btn{width:90%;max-width:280px;padding:16px;margin:12px;border-radius:50px;text-decoration:none;color:white;font-weight:bold;display:flex;justify-content:center;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);box-shadow:0 0 20px var(--glow);transition:all 0.4s;z-index:2;}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 35px var(--glow);}
+.youtube{background:#ff0000}
+.tiktok{background:#000000}
+.instagram{background:linear-gradient(45deg,#ff7a18,#ff2aa1)}
+.themeToggle{position:fixed;top:16px;left:16px;z-index:10;cursor:pointer;width:44px;height:44px;background:rgba(0,0,0,0.6);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:22px;box-shadow:0 0 15px rgba(255,255,255,0.1);}
+.themeToggle:hover{transform:scale(1.1);}
+.themeMenu{position:fixed;top:70px;left:16px;background:rgba(0,0,0,0.6);padding:12px;border-radius:30px;display:flex;flex-direction:column;gap:12px;z-index:5;opacity:0;visibility:hidden;transform:translateX(-120%) scale(0.8);transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);width:44px;}
+#toggle:checked ~ .themeMenu{opacity:1;visibility:visible;transform:translateX(0) scale(1);}
+.themeBtn{width:40px;height:40px;border-radius:50%;cursor:pointer;transition:all 0.3s;}
+.merah{background:red}
+.ungu{background:purple}
+.biru{background:#00d4ff}
+.hijau{background:#00ff41}
+.pink{background:#ff2aa1}
+.cyan{background:#00ffff}
+#merah:checked ~ .themeMenu label[for="merah"],
+#ungu:checked ~ .themeMenu label[for="ungu"],
+#biru:checked ~ .themeMenu label[for="biru"],
+#hijau:checked ~ .themeMenu label[for="hijau"],
+#pink:checked ~ .themeMenu label[for="pink"],
+#cyan:checked ~ .themeMenu label[for="cyan"]{box-shadow:0 0 12px white,0 0 24px white;}
+#ungu:checked ~ .wrapper .logoE span,
+#biru:checked ~ .wrapper .logoE span,
+#hijau:checked ~ .wrapper .logoE span,
+#pink:checked ~ .wrapper .logoE span,
+#cyan:checked ~ .wrapper .logoE span{color:var(--glow);}
+</style>
+</head>
+<body>
+<input type="checkbox" id="toggle" hidden>
+<label for="toggle" class="themeToggle">🎨</label>
+<input type="radio" name="theme" id="merah" checked hidden>
+<input type="radio" name="theme" id="ungu" hidden>
+<input type="radio" name="theme" id="biru" hidden>
+<input type="radio" name="theme" id="hijau" hidden>
+<input type="radio" name="theme" id="pink" hidden>
+<input type="radio" name="theme" id="cyan" hidden>
+<div class="themeMenu">
+  <label for="merah" class="themeBtn merah"></label>
+  <label for="ungu" class="themeBtn ungu"></label>
+  <label for="biru" class="themeBtn biru"></label>
+  <label for="hijau" class="themeBtn hijau"></label>
+  <label for="pink" class="themeBtn pink"></label>
+  <label for="cyan" class="themeBtn cyan"></label>
+</div>
+<div class="wrapper">
+<div class="galaxy">
+  <span style="top:5%;left:5%;--r:250px;animation-duration:18s;"></span>
+  <span style="top:10%;left:30%;--r:180px;animation-duration:14s;"></span>
+  <span style="top:15%;left:75%;--r:120px;animation-duration:10s;"></span>
+  <span style="top:22%;left:12%;--r:220px;animation-duration:16s;"></span>
+  <span style="top:28%;left:88%;--r:150px;animation-duration:12s;"></span>
+  <span style="top:35%;left:45%;--r:200px;animation-duration:15s;"></span>
+  <span style="top:42%;left:8%;--r:280px;animation-duration:20s;"></span>
+  <span style="top:50%;left:92%;--r:100px;animation-duration:9s;"></span>
+  <span style="top:58%;left:25%;--r:190px;animation-duration:13s;"></span>
+  <span style="top:65%;left:70%;--r:160px;animation-duration:11s;"></span>
+  <span style="top:72%;left:18%;--r:230px;animation-duration:17s;"></span>
+  <span style="top:78%;left:85%;--r:140px;animation-duration:12s;"></span>
+  <span style="top:85%;left:40%;--r:210px;animation-duration:16s;"></span>
+  <span style="top:90%;left:60%;--r:170px;animation-duration:14s;"></span>
+</div>
+<div class="logoE"><span>E</span></div>
+<div class="title">ELZI</div>
+<a class="btn youtube" href="https://www.youtube.com/@elzidzi291" target="_blank">YOUTUBE</a>
+<a class="btn tiktok" href="https://www.tiktok.com/@elzidzi28" target="_blank">TIKTOK</a>
+<a class="btn instagram" href="https://www.instagram.com/elzidzi28/" target="_blank">INSTAGRAM</a>
+</div>
+</body>
+</html>
